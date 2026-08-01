@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About This Site | Charleston Food Truck Festival Guide</title>
+<meta name="description" content="This site is an independent, unofficial fan guide to the Charleston Food Truck Festival in North Charleston, SC — not affiliated with or operated by the festival organizers.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+  :root{
+    --navy: #0F2438;
+    --navy-deep: #0A1A28;
+    --mango: #F2A93B;
+    --cherry: #E1425A;
+    --teal: #2E8C82;
+    --cream: #FBF6EC;
+    --line: rgba(251,246,236,0.14);
+  }
+
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--cream);
+    color:var(--navy);
+    font-family:'Inter', sans-serif;
+  }
+
+  h1,h2,h3,.display-shout{
+    font-family:'Anton', sans-serif;
+    text-transform:uppercase;
+    letter-spacing:0.01em;
+  }
+
+  .label-mono{
+    font-family:'IBM Plex Mono', monospace;
+    text-transform:uppercase;
+    letter-spacing:0.14em;
+    font-size:0.72rem;
+    font-weight:600;
+  }
+
+  /* ---- Nav ---- */
+  .navbar-fest{
+    background:var(--navy);
+    border-bottom:3px solid var(--mango);
+  }
+  .navbar-fest .navbar-brand{
+    font-family:'Anton', sans-serif;
+    text-transform:uppercase;
+    font-size:1.35rem;
+    color:var(--cream) !important;
+    letter-spacing:0.02em;
+  }
+  .navbar-fest .nav-link{
+    color:var(--cream) !important;
+    opacity:0.85;
+    font-weight:500;
+    font-size:0.92rem;
+    margin-left:1.3rem;
+  }
+  .navbar-fest .nav-link:hover{opacity:1;}
+  .btn-mango{
+    background:var(--mango);
+    color:var(--navy-deep);
+    border:none;
+    font-weight:700;
+    padding:0.55rem 1.4rem;
+    border-radius:2px;
+  }
+  .btn-mango:hover{background:#ffbf5c; color:var(--navy-deep);}
+
+  /* ---- Pennant strip (signature, matches main site) ---- */
+  .pennants{ height:34px; width:100%; display:block; }
+
+  /* ---- Hero ---- */
+  .hero{
+    background: var(--navy);
+    color:var(--cream);
+    position:relative;
+    overflow:hidden;
+    padding:4.5rem 0 4rem;
+  }
+  .hero::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background-image: radial-gradient(circle, rgba(251,246,236,0.06) 1px, transparent 1px);
+    background-size: 22px 22px;
+    opacity:0.5;
+  }
+  .hero h1{
+    font-size:clamp(2.4rem, 4.6vw, 3.8rem);
+    line-height:1.05;
+    color:var(--cream);
+  }
+  .hero h1 .accent{color:var(--mango);}
+  .hero .lede{
+    font-size:1.1rem;
+    max-width:36rem;
+    color:rgba(251,246,236,0.82);
+  }
+
+  /* ---- Disclaimer banner ---- */
+  .disclaimer-banner{
+    background:#fff4e0;
+    border-top:3px solid var(--mango);
+    border-bottom:3px solid var(--mango);
+  }
+  .disclaimer-banner .badge-tag{
+    background:var(--cherry);
+    color:#fff;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.7rem;
+    text-transform:uppercase;
+    letter-spacing:0.1em;
+    padding:0.3rem 0.7rem;
+    border-radius:3px;
+    display:inline-block;
+  }
+
+  /* ---- Sections ---- */
+  section{padding:4.5rem 0;}
+  .section-title{ font-size:clamp(1.8rem,3vw,2.4rem); }
+  .rule{ width:56px; height:4px; background:var(--cherry); border-radius:2px; }
+
+  .info-card{
+    background:#fff;
+    border:1px solid rgba(15,36,56,0.1);
+    border-radius:6px;
+    padding:2rem;
+    height:100%;
+  }
+  .info-card .icon-badge{
+    width:2.75rem; height:2.75rem;
+    border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    background:var(--teal);
+    color:#fff;
+    font-family:'Anton', sans-serif;
+    font-size:1.1rem;
+    margin-bottom:1rem;
+  }
+
+  .source-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    gap:1rem;
+    padding:0.85rem 0;
+    border-bottom:1px solid rgba(15,36,56,0.1);
+    flex-wrap:wrap;
+  }
+  .source-row:last-child{border-bottom:none;}
+  .source-row .src-name{ font-weight:600; }
+  .source-row .src-desc{ font-size:0.85rem; color:rgba(15,36,56,0.6); }
+
+  .official-band{
+    background:var(--navy-deep);
+    color:var(--cream);
+  }
+  .official-band a.btn{
+    background:var(--mango);
+    color:var(--navy-deep);
+    font-weight:700;
+    border:none;
+  }
+  .official-band a.btn:hover{ background:#ffbf5c; }
+
+  footer{
+    background:var(--navy);
+    color:rgba(251,246,236,0.6);
+    padding:2.5rem 0;
+    font-size:0.88rem;
+    border-top:3px solid var(--mango);
+  }
+  footer a{color:var(--cream); text-decoration:none;}
+  footer a:hover{text-decoration:underline;}
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+  }
+</style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-md navbar-fest py-3">
+  <div class="container">
+    <a class="navbar-brand" href="charleston-food-truck-festival.html">CHS Food Truck Festival</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" style="border-color:var(--line);">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navMenu">
+      <ul class="navbar-nav align-items-md-center">
+        <li class="nav-item"><a class="nav-link" href="charleston-food-truck-festival.html#recap">Latest Festival</a></li>
+        <li class="nav-item"><a class="nav-link" href="charleston-food-truck-festival.html#photos">Photos</a></li>
+        <li class="nav-item"><a class="nav-link" href="charleston-food-truck-festival.html#next">Next Event</a></li>
+        <li class="nav-item"><a class="nav-link active" href="#top" style="opacity:1; text-decoration:underline; text-decoration-color:var(--mango);">About</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<svg class="pennants" viewBox="0 0 1200 34" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <rect width="1200" height="34" fill="#0A1A28"/>
+  <g>
+    <polygon points="20,4 50,4 35,30" fill="#F2A93B"/>
+    <polygon points="90,4 120,4 105,30" fill="#E1425A"/>
+    <polygon points="160,4 190,4 175,30" fill="#2E8C82"/>
+    <polygon points="230,4 260,4 245,30" fill="#F2A93B"/>
+    <polygon points="300,4 330,4 315,30" fill="#E1425A"/>
+    <polygon points="370,4 400,4 385,30" fill="#2E8C82"/>
+    <polygon points="440,4 470,4 455,30" fill="#F2A93B"/>
+    <polygon points="510,4 540,4 525,30" fill="#E1425A"/>
+    <polygon points="580,4 610,4 595,30" fill="#2E8C82"/>
+    <polygon points="650,4 680,4 665,30" fill="#F2A93B"/>
+    <polygon points="720,4 750,4 735,30" fill="#E1425A"/>
+    <polygon points="790,4 820,4 805,30" fill="#2E8C82"/>
+    <polygon points="860,4 890,4 875,30" fill="#F2A93B"/>
+    <polygon points="930,4 960,4 945,30" fill="#E1425A"/>
+    <polygon points="1000,4 1030,4 1015,30" fill="#2E8C82"/>
+    <polygon points="1070,4 1100,4 1085,30" fill="#F2A93B"/>
+    <polygon points="1140,4 1170,4 1155,30" fill="#E1425A"/>
+  </g>
+</svg>
+
+<header class="hero" id="top">
+  <div class="container position-relative">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-8">
+        <div class="label-mono mb-3" style="color:var(--mango);">About This Site</div>
+        <h1 class="mb-4">An <span class="accent">independent guide</span> to a Lowcountry favorite</h1>
+        <p class="lede">This site was built by a local Charleston-area food fan to collect festival history, past event recaps, and links to the festival's real photos and social channels — all in one easy-to-browse place.</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="disclaimer-banner py-4">
+  <div class="container">
+    <div class="d-flex flex-column flex-md-row align-items-md-center gap-3">
+      <span class="badge-tag">Unofficial</span>
+      <p class="mb-0" style="font-size:0.98rem;">This is <strong>not</strong> the official website of the Charleston Food Truck Festival, and this site is not affiliated with, endorsed by, or operated by the festival's organizers. It's an independent fan reference — for tickets, vendor applications, or official announcements, always go straight to the festival's own channels linked below.</p>
+    </div>
+  </div>
+</div>
+
+<section id="why">
+  <div class="container">
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-6">
+        <div class="label-mono mb-2" style="color:var(--cherry);">Why This Exists</div>
+        <h2 class="section-title mb-3">A quick-reference guide, not a substitute</h2>
+        <div class="rule mb-4"></div>
+        <p class="mb-3">Food truck festivals move around, change dates, and don't always have a single, easy-to-find home base online. This site pulls together the publicly available history and highlights of the Charleston Food Truck Festival &mdash; past locations, what a festival weekend typically includes, and where to find real photos and updates.</p>
+        <p class="mb-0">Think of it as a starting point before you head to the festival's own Facebook, Instagram, or local news coverage for anything time-sensitive.</p>
+      </div>
+      <div class="col-lg-6">
+        <div class="row g-4">
+          <div class="col-md-6">
+            <div class="info-card">
+              <div class="icon-badge">1</div>
+              <h3 class="h6 mb-2">Fan-Built</h3>
+              <p class="mb-0" style="font-size:0.9rem;">Made by someone local who follows Charleston's food and events scene.</p>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="info-card">
+              <div class="icon-badge">2</div>
+              <h3 class="h6 mb-2">Not Official</h3>
+              <p class="mb-0" style="font-size:0.9rem;">No connection to the festival's organizers, vendors, or sponsors.</p>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="info-card">
+              <div class="icon-badge">3</div>
+              <h3 class="h6 mb-2">Publicly Sourced</h3>
+              <p class="mb-0" style="font-size:0.9rem;">Details are drawn from local news coverage and the festival's public pages.</p>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="info-card">
+              <div class="icon-badge">4</div>
+              <h3 class="h6 mb-2">Kept Honest</h3>
+              <p class="mb-0" style="font-size:0.9rem;">If a date or detail isn't confirmed, this site says so instead of guessing.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="background:#fff; border-top:1px solid rgba(15,36,56,0.08); border-bottom:1px solid rgba(15,36,56,0.08);">
+  <div class="container">
+    <div class="text-center mx-auto mb-5" style="max-width:38rem;">
+      <div class="label-mono mb-2" style="color:var(--cherry);">Where The Info Comes From</div>
+      <h2 class="section-title">Sources Referenced On This Site</h2>
+    </div>
+    <div class="row justify-content-center">
+      <div class="col-lg-9">
+        <div class="info-card">
+          <div class="source-row">
+            <span class="src-name">Charleston City Paper</span>
+            <span class="src-desc">Local news coverage of past festival editions</span>
+          </div>
+          <div class="source-row">
+            <span class="src-name">Live 5 News / ABC News 4</span>
+            <span class="src-desc">Broadcast news recaps of the festival weekend</span>
+          </div>
+          <div class="source-row">
+            <span class="src-name">Facebook &amp; Instagram</span>
+            <span class="src-desc">The festival's own public event pages and posts</span>
+          </div>
+          <div class="source-row">
+            <span class="src-name">Tidelines Blog &amp; Traveler of Charleston</span>
+            <span class="src-desc">Local event listings for date and venue details</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="official-band">
+  <div class="container text-center">
+    <div class="label-mono mb-2" style="color:rgba(251,246,236,0.8);">Go Straight To The Source</div>
+    <h2 class="section-title mb-3">Find the Festival's Official Channels</h2>
+    <p class="mb-4 mx-auto" style="max-width:34rem; color:rgba(251,246,236,0.88);">For tickets, vendor info, exact dates, and anything official, follow the Charleston Food Truck Festival directly.</p>
+    <div class="d-flex justify-content-center flex-wrap gap-3">
+      <a href="https://www.facebook.com/chsfoodtruckfestival/" target="_blank" rel="noopener" class="btn">Official Facebook</a>
+      <a href="https://www.instagram.com/chsfoodtruckfestival/" target="_blank" rel="noopener" class="btn">Official Instagram</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
+    <div>&copy; 2026 Charleston Food Truck Festival Guide &middot; An independent, unofficial fan resource</div>
+    <div class="d-flex gap-3">
+      <a href="charleston-food-truck-festival.html">Home</a>
+      <a href="charleston-food-truck-festival.html#photos">Photos</a>
+      <a href="#top">About</a>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact &amp; Past Hosts | Charleston Food Truck Festival Guide</title>
+<meta name="description" content="Meet the people behind the Charleston Food Truck Festival over the years, and find the festival's official contact info. An independent, unofficial fan guide.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+  :root{
+    --navy: #0F2438;
+    --navy-deep: #0A1A28;
+    --mango: #F2A93B;
+    --cherry: #E1425A;
+    --teal: #2E8C82;
+    --cream: #FBF6EC;
+    --line: rgba(251,246,236,0.14);
+  }
+
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--cream);
+    color:var(--navy);
+    font-family:'Inter', sans-serif;
+  }
+
+  h1,h2,h3,.display-shout{
+    font-family:'Anton', sans-serif;
+    text-transform:uppercase;
+    letter-spacing:0.01em;
+  }
+
+  .label-mono{
+    font-family:'IBM Plex Mono', monospace;
+    text-transform:uppercase;
+    letter-spacing:0.14em;
+    font-size:0.72rem;
+    font-weight:600;
+  }
+
+  /* ---- Nav ---- */
+  .navbar-fest{
+    background:var(--navy);
+    border-bottom:3px solid var(--mango);
+  }
+  .navbar-fest .navbar-brand{
+    font-family:'Anton', sans-serif;
+    text-transform:uppercase;
+    font-size:1.35rem;
+    color:var(--cream) !important;
+    letter-spacing:0.02em;
+  }
+  .navbar-fest .nav-link{
+    color:var(--cream) !important;
+    opacity:0.85;
+    font-weight:500;
+    font-size:0.92rem;
+    margin-left:1.3rem;
+  }
+  .navbar-fest .nav-link:hover{opacity:1;}
+  .btn-mango{
+    background:var(--mango);
+    color:var(--navy-deep);
+    border:none;
+    font-weight:700;
+    padding:0.55rem 1.4rem;
+    border-radius:2px;
+  }
+  .btn-mango:hover{background:#ffbf5c; color:var(--navy-deep);}
+
+  /* ---- Pennant strip (signature, matches site) ---- */
+  .pennants{ height:34px; width:100%; display:block; }
+
+  /* ---- Hero ---- */
+  .hero{
+    background: var(--navy);
+    color:var(--cream);
+    position:relative;
+    overflow:hidden;
+    padding:4.5rem 0 4rem;
+  }
+  .hero::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background-image: radial-gradient(circle, rgba(251,246,236,0.06) 1px, transparent 1px);
+    background-size: 22px 22px;
+    opacity:0.5;
+  }
+  .hero h1{
+    font-size:clamp(2.4rem, 4.6vw, 3.8rem);
+    line-height:1.05;
+    color:var(--cream);
+  }
+  .hero h1 .accent{color:var(--mango);}
+  .hero .lede{
+    font-size:1.1rem;
+    max-width:36rem;
+    color:rgba(251,246,236,0.82);
+  }
+
+  .disclaimer-banner{
+    background:#fff4e0;
+    border-top:3px solid var(--mango);
+    border-bottom:3px solid var(--mango);
+  }
+  .disclaimer-banner .badge-tag{
+    background:var(--cherry);
+    color:#fff;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.7rem;
+    text-transform:uppercase;
+    letter-spacing:0.1em;
+    padding:0.3rem 0.7rem;
+    border-radius:3px;
+    display:inline-block;
+  }
+
+  section{padding:4.5rem 0;}
+  .section-title{ font-size:clamp(1.8rem,3vw,2.4rem); }
+  .rule{ width:56px; height:4px; background:var(--cherry); border-radius:2px; }
+
+  /* ---- Host card ---- */
+  .host-card{
+    background:#fff;
+    border:1px solid rgba(15,36,56,0.1);
+    border-radius:6px;
+    padding:2.25rem;
+    height:100%;
+  }
+  .host-card .avatar-badge{
+    width:3.5rem; height:3.5rem;
+    border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    background:var(--navy);
+    color:var(--mango);
+    font-family:'Anton', sans-serif;
+    font-size:1.3rem;
+    margin-bottom:1rem;
+  }
+  .host-card .role-tag{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.72rem;
+    text-transform:uppercase;
+    letter-spacing:0.1em;
+    color:var(--teal);
+  }
+  .host-card blockquote{
+    font-size:0.95rem;
+    font-style:italic;
+    color:rgba(15,36,56,0.75);
+    border-left:3px solid var(--mango);
+    padding-left:1rem;
+    margin:1rem 0 0;
+  }
+
+  /* ---- Timeline (matches history page style) ---- */
+  .timeline-band{
+    background:var(--navy-deep);
+    color:var(--cream);
+  }
+  .timeline-item{
+    border-left:2px solid var(--mango);
+    padding-left:1.5rem;
+    padding-bottom:2rem;
+    position:relative;
+  }
+  .timeline-item::before{
+    content:"";
+    position:absolute;
+    left:-7px; top:2px;
+    width:12px; height:12px;
+    background:var(--mango);
+    border-radius:50%;
+  }
+  .timeline-item .yr{
+    font-family:'IBM Plex Mono', monospace;
+    color:var(--mango);
+    font-size:0.85rem;
+    letter-spacing:0.08em;
+  }
+  .timeline-item h3{ font-size:1.3rem; margin-top:0.3rem; }
+  .timeline-item p{ color:rgba(251,246,236,0.72); font-size:0.95rem; }
+
+  /* ---- Contact card ---- */
+  .contact-card{
+    background:#fff;
+    border:1px solid rgba(15,36,56,0.1);
+    border-radius:6px;
+    padding:2.25rem;
+    height:100%;
+  }
+  .contact-card .icon-badge{
+    width:2.75rem; height:2.75rem;
+    border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    background:var(--cherry);
+    color:#fff;
+    margin-bottom:1rem;
+  }
+
+  .official-band{
+    background: linear-gradient(135deg, var(--cherry), #b52a41);
+    color:var(--cream);
+  }
+  .official-band a.btn{
+    background:var(--cream);
+    color:var(--navy);
+    font-weight:700;
+  }
+  .official-band a.btn:hover{ background:#fff; }
+
+  footer{
+    background:var(--navy);
+    color:rgba(251,246,236,0.6);
+    padding:2.5rem 0;
+    font-size:0.88rem;
+    border-top:3px solid var(--mango);
+  }
+  footer a{color:var(--cream); text-decoration:none;}
+  footer a:hover{text-decoration:underline;}
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+  }
+</style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-md navbar-fest py-3">
+  <div class="container">
+    <a class="navbar-brand" href="charleston-food-truck-festival.html">CHS Food Truck Festival</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" style="border-color:var(--line);">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navMenu">
+      <ul class="navbar-nav align-items-md-center">
+        <li class="nav-item"><a class="nav-link" href="charleston-food-truck-festival.html#recap">Latest Festival</a></li>
+        <li class="nav-item"><a class="nav-link" href="charleston-food-truck-festival.html#photos">Photos</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+        <li class="nav-item"><a class="nav-link active" href="#top" style="opacity:1; text-decoration:underline; text-decoration-color:var(--mango);">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<svg class="pennants" viewBox="0 0 1200 34" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <rect width="1200" height="34" fill="#0A1A28"/>
+  <g>
+    <polygon points="20,4 50,4 35,30" fill="#F2A93B"/>
+    <polygon points="90,4 120,4 105,30" fill="#E1425A"/>
+    <polygon points="160,4 190,4 175,30" fill="#2E8C82"/>
+    <polygon points="230,4 260,4 245,30" fill="#F2A93B"/>
+    <polygon points="300,4 330,4 315,30" fill="#E1425A"/>
+    <polygon points="370,4 400,4 385,30" fill="#2E8C82"/>
+    <polygon points="440,4 470,4 455,30" fill="#F2A93B"/>
+    <polygon points="510,4 540,4 525,30" fill="#E1425A"/>
+    <polygon points="580,4 610,4 595,30" fill="#2E8C82"/>
+    <polygon points="650,4 680,4 665,30" fill="#F2A93B"/>
+    <polygon points="720,4 750,4 735,30" fill="#E1425A"/>
+    <polygon points="790,4 820,4 805,30" fill="#2E8C82"/>
+    <polygon points="860,4 890,4 875,30" fill="#F2A93B"/>
+    <polygon points="930,4 960,4 945,30" fill="#E1425A"/>
+    <polygon points="1000,4 1030,4 1015,30" fill="#2E8C82"/>
+    <polygon points="1070,4 1100,4 1085,30" fill="#F2A93B"/>
+    <polygon points="1140,4 1170,4 1155,30" fill="#E1425A"/>
+  </g>
+</svg>
+
+<header class="hero" id="top">
+  <div class="container position-relative">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-8">
+        <div class="label-mono mb-3" style="color:var(--mango);">Contact &amp; Past Hosts</div>
+        <h1 class="mb-4">The people behind <span class="accent">14 years</span> of the festival</h1>
+        <p class="lede">A festival this long-running doesn't run itself. Here's who's been behind the scenes over the years, plus how to reach the festival directly.</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="disclaimer-banner py-4">
+  <div class="container">
+    <div class="d-flex flex-column flex-md-row align-items-md-center gap-3">
+      <span class="badge-tag">Unofficial</span>
+      <p class="mb-0" style="font-size:0.98rem;">This is an independent fan guide, not the official festival site. The details below are drawn from public news coverage and the festival's own public pages — for anything official, use the contact info and links at the bottom of this page.</p>
+    </div>
+  </div>
+</div>
+
+<section id="hosts">
+  <div class="container">
+    <div class="text-center mx-auto mb-5" style="max-width:38rem;">
+      <div class="label-mono mb-2" style="color:var(--cherry);">Founder &amp; Host</div>
+      <h2 class="section-title">Who's Behind the Festival</h2>
+    </div>
+    <div class="row justify-content-center">
+      <div class="col-lg-7">
+        <div class="host-card">
+          <div class="avatar-badge">CB</div>
+          <div class="role-tag mb-1">Founder, Charleston Food Truck Festival</div>
+          <h3 class="h4 mb-2">Cory Burke</h3>
+          <p class="mb-0" style="font-size:0.95rem; color:rgba(15,36,56,0.75);">Cory Burke, co-owner of the Roti Rolls food truck, launched the Charleston Food Truck Festival in 2011 after running his own truck around Charleston starting in 2010. What began as a backyard gathering of five trucks on Spring Street grew, under his lead, into the multi-day festival the Lowcountry knows today.</p>
+          <blockquote>"Last year, I couldn't even believe the turnout" &mdash; Cory Burke, on the festival's growth</blockquote>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="history" class="timeline-band">
+  <div class="container">
+    <div class="text-center mx-auto mb-5" style="max-width:38rem;">
+      <div class="label-mono mb-2" style="color:var(--mango);">A Decade-Plus of Hosting</div>
+      <h2 class="section-title">How the Festival Has Been Hosted Over the Years</h2>
+    </div>
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <div class="timeline-item">
+          <div class="yr">2011</div>
+          <h3>Started in a Friend's Backyard</h3>
+          <p>Cory Burke and friends held the first festival with five trucks at The Remedy Market on Spring Street, downtown Charleston &mdash; hosted in the backyard of a friend known to the founding crew as Billy.</p>
+        </div>
+        <div class="timeline-item">
+          <div class="yr">2021</div>
+          <h3>Riverfront Park</h3>
+          <p>The festival's spring edition moved to Riverfront Park, drawing a reported 18,000 attendees over the weekend.</p>
+        </div>
+        <div class="timeline-item">
+          <div class="yr">2022</div>
+          <h3>Tanger Outlets, North Charleston</h3>
+          <p>For its 11th year, the festival shifted venues again, bringing in 35 food trucks and nearly 20 retail vendors.</p>
+        </div>
+        <div class="timeline-item" style="padding-bottom:0;">
+          <div class="yr">2025</div>
+          <h3>The Navy Yard, Building 64</h3>
+          <p>The 12th annual festival settled into The Navy Yard, still organized under Cory Burke's founding vision and supported by longtime partner Charleston City Paper.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="reach-out">
+  <div class="container">
+    <div class="text-center mx-auto mb-5" style="max-width:38rem;">
+      <div class="label-mono mb-2" style="color:var(--cherry);">Get In Touch</div>
+      <h2 class="section-title">Reach the Festival Directly</h2>
+    </div>
+    <div class="row g-4 justify-content-center">
+      <div class="col-md-4">
+        <div class="contact-card text-center">
+          <div class="icon-badge mx-auto">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 4h16v16H4V4z" stroke="white" stroke-width="1.5"/><path d="M4 6l8 7 8-7" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <h3 class="h6 mb-2">Email</h3>
+          <p class="mb-0" style="font-size:0.9rem;"><a href="mailto:chsfoodtruckfestival@gmail.com" style="color:var(--navy); text-decoration:underline;">chsfoodtruckfestival@gmail.com</a></p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="contact-card text-center">
+          <div class="icon-badge mx-auto">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M22 12a10 10 0 10-11.5 9.9v-7H8v-3h2.5V9.5A3.5 3.5 0 0114 6h3v3h-2a1 1 0 00-1 1v2h3l-.5 3H14v7A10 10 0 0022 12z" fill="white"/></svg>
+          </div>
+          <h3 class="h6 mb-2">Facebook</h3>
+          <p class="mb-0" style="font-size:0.9rem;"><a href="https://www.facebook.com/chsfoodtruckfestival/" target="_blank" rel="noopener" style="color:var(--navy); text-decoration:underline;">@chsfoodtruckfestival</a></p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="contact-card text-center">
+          <div class="icon-badge mx-auto">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="3" width="18" height="18" rx="4" stroke="white" stroke-width="1.5"/><circle cx="12" cy="12" r="4" stroke="white" stroke-width="1.5"/><circle cx="17.5" cy="6.5" r="1" fill="white"/></svg>
+          </div>
+          <h3 class="h6 mb-2">Instagram</h3>
+          <p class="mb-0" style="font-size:0.9rem;"><a href="https://www.instagram.com/chsfoodtruckfestival/" target="_blank" rel="noopener" style="color:var(--navy); text-decoration:underline;">@chsfoodtruckfestival</a></p>
+        </div>
+      </div>
+    </div>
+    <p class="text-center mt-4 mb-0" style="font-size:0.85rem; color:rgba(15,36,56,0.55);">Email and social handles are the festival's own publicly listed contact channels &mdash; not managed by this site.</p>
+  </div>
+</section>
+
+<section class="official-band">
+  <div class="container text-center">
+    <div class="label-mono mb-2" style="color:rgba(251,246,236,0.8);">Vendor or Press Inquiries?</div>
+    <h2 class="section-title mb-3">Go Straight to the Source</h2>
+    <p class="mb-4 mx-auto" style="max-width:34rem; color:rgba(251,246,236,0.88);">For food truck vendor applications, sponsorships, or press questions, contact the festival directly rather than this site.</p>
+    <a href="mailto:chsfoodtruckfestival@gmail.com" class="btn">Email the Festival</a>
+  </div>
+</section>
+
+<footer>
+  <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
+    <div>&copy; 2026 Charleston Food Truck Festival Guide &middot; An independent, unofficial fan resource</div>
+    <div class="d-flex gap-3">
+      <a href="charleston-food-truck-festival.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="#top">Contact</a>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

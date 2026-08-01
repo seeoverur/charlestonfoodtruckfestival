@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Charleston Food Truck Festival | North Charleston, SC</title>
+<meta name="description" content="Everything to know about the Charleston Food Truck Festival at The Navy Yard in North Charleston, SC — the Lowcountry's original food truck festival since 2011.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+  :root{
+    --navy: #0F2438;
+    --navy-deep: #0A1A28;
+    --mango: #F2A93B;
+    --cherry: #E1425A;
+    --teal: #2E8C82;
+    --cream: #FBF6EC;
+    --line: rgba(251,246,236,0.14);
+  }
+
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--cream);
+    color:var(--navy);
+    font-family:'Inter', sans-serif;
+  }
+
+  h1,h2,h3,.display-shout{
+    font-family:'Anton', sans-serif;
+    text-transform:uppercase;
+    letter-spacing:0.01em;
+  }
+
+  .label-mono{
+    font-family:'IBM Plex Mono', monospace;
+    text-transform:uppercase;
+    letter-spacing:0.14em;
+    font-size:0.72rem;
+    font-weight:600;
+  }
+
+  /* ---- Nav ---- */
+  .navbar-fest{
+    background:var(--navy);
+    border-bottom:3px solid var(--mango);
+  }
+  .navbar-fest .navbar-brand{
+    font-family:'Anton', sans-serif;
+    text-transform:uppercase;
+    font-size:1.35rem;
+    color:var(--cream) !important;
+    letter-spacing:0.02em;
+  }
+  .navbar-fest .nav-link{
+    color:var(--cream) !important;
+    opacity:0.85;
+    font-weight:500;
+    font-size:0.92rem;
+    margin-left:1.3rem;
+  }
+  .navbar-fest .nav-link:hover{opacity:1;}
+  .btn-mango{
+    background:var(--mango);
+    color:var(--navy-deep);
+    border:none;
+    font-weight:700;
+    padding:0.55rem 1.4rem;
+    border-radius:2px;
+  }
+  .btn-mango:hover{background:#ffbf5c; color:var(--navy-deep);}
+
+  /* ---- Pennant strip (signature) ---- */
+  .pennants{
+    height:34px;
+    width:100%;
+    display:block;
+  }
+
+  /* ---- Hero ---- */
+  .hero{
+    background: var(--navy);
+    color:var(--cream);
+    position:relative;
+    overflow:hidden;
+    padding:4.5rem 0 4rem;
+  }
+  .hero::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background-image: radial-gradient(circle, rgba(251,246,236,0.06) 1px, transparent 1px);
+    background-size: 22px 22px;
+    opacity:0.5;
+  }
+  .hero h1{
+    font-size:clamp(2.6rem, 5.4vw, 4.6rem);
+    line-height:1;
+    color:var(--cream);
+  }
+  .hero h1 .accent{color:var(--mango);}
+  .hero .lede{
+    font-size:1.1rem;
+    max-width:34rem;
+    color:rgba(251,246,236,0.82);
+  }
+  .status-pill{
+    display:inline-flex;
+    align-items:center;
+    gap:0.5rem;
+    background:rgba(46,140,130,0.18);
+    border:1px solid var(--teal);
+    color:#8fd9cf;
+    padding:0.4rem 0.9rem;
+    border-radius:999px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.75rem;
+    text-transform:uppercase;
+    letter-spacing:0.1em;
+  }
+  .status-dot{
+    width:8px; height:8px; border-radius:50%; background:#8fd9cf;
+  }
+
+  .recap-card{
+    background:var(--navy-deep);
+    border:1px dashed rgba(242,169,59,0.5);
+    border-radius:4px;
+    padding:1.75rem;
+  }
+  .recap-card .num{
+    font-family:'Anton', sans-serif;
+    font-size:2.2rem;
+    color:var(--mango);
+    line-height:1;
+  }
+  .recap-card .cap{
+    font-size:0.8rem;
+    color:rgba(251,246,236,0.65);
+    margin-top:0.25rem;
+  }
+
+  /* ---- Sections ---- */
+  section{padding:4.5rem 0;}
+  .section-title{
+    font-size:clamp(1.9rem,3vw,2.6rem);
+  }
+  .rule{
+    width:56px; height:4px; background:var(--cherry); border-radius:2px;
+  }
+
+  .feature-card{
+    background:#fff;
+    border:1px solid rgba(15,36,56,0.1);
+    border-radius:6px;
+    padding:2rem;
+    height:100%;
+  }
+  .feature-card .icon-badge{
+    width:2.75rem; height:2.75rem;
+    border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    background:var(--cherry);
+    color:#fff;
+    font-family:'Anton', sans-serif;
+    font-size:1.1rem;
+    margin-bottom:1rem;
+  }
+
+  /* ---- Timeline ---- */
+  .timeline-band{
+    background:var(--navy-deep);
+    color:var(--cream);
+  }
+  .timeline-item{
+    border-left:2px solid var(--mango);
+    padding-left:1.5rem;
+    padding-bottom:2rem;
+    position:relative;
+  }
+  .timeline-item::before{
+    content:"";
+    position:absolute;
+    left:-7px; top:2px;
+    width:12px; height:12px;
+    background:var(--mango);
+    border-radius:50%;
+  }
+  .timeline-item .yr{
+    font-family:'IBM Plex Mono', monospace;
+    color:var(--mango);
+    font-size:0.85rem;
+    letter-spacing:0.08em;
+  }
+  .timeline-item h3{
+    font-size:1.4rem;
+    margin-top:0.3rem;
+  }
+  .timeline-item p{
+    color:rgba(251,246,236,0.72);
+    font-size:0.95rem;
+  }
+
+  /* ---- Gallery links (not hotlinked photos — copyright-safe) ---- */
+  .gallery-card{
+    background:var(--cream);
+    border:1px solid rgba(15,36,56,0.12);
+    border-radius:6px;
+    padding:1.75rem;
+    height:100%;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+  }
+  .gallery-card .truck-icon{
+    width:2.5rem; height:2.5rem;
+    color:var(--teal);
+    margin-bottom:0.75rem;
+  }
+
+  /* ---- Future / CTA ---- */
+  .cta-strip{
+    background: linear-gradient(135deg, var(--cherry), #b52a41);
+    color:var(--cream);
+  }
+  .cta-strip a.btn{
+    background:var(--cream);
+    color:var(--navy);
+    font-weight:700;
+  }
+  .cta-strip a.btn:hover{background:#fff;}
+
+  footer{
+    background:var(--navy);
+    color:rgba(251,246,236,0.6);
+    padding:2.5rem 0;
+    font-size:0.88rem;
+    border-top:3px solid var(--mango);
+  }
+  footer a{color:var(--cream); text-decoration:none;}
+  footer a:hover{text-decoration:underline;}
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+  }
+</style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-md navbar-fest py-3">
+  <div class="container">
+    <a class="navbar-brand" href="#top">CHS Food Truck Festival</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" style="border-color:var(--line);">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navMenu">
+      <ul class="navbar-nav align-items-md-center">
+        <li class="nav-item"><a class="nav-link" href="#recap">Latest Festival</a></li>
+        <li class="nav-item"><a class="nav-link" href="#about">History</a></li>
+        <li class="nav-item"><a class="nav-link" href="#whats-there">What's There</a></li>
+        <li class="nav-item"><a class="nav-link" href="#photos">Photos</a></li>
+        <li class="nav-item"><a class="nav-link" href="#next">Next Event</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<svg class="pennants" viewBox="0 0 1200 34" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <rect width="1200" height="34" fill="#0A1A28"/>
+  <g>
+    <polygon points="20,4 50,4 35,30" fill="#F2A93B"/>
+    <polygon points="90,4 120,4 105,30" fill="#E1425A"/>
+    <polygon points="160,4 190,4 175,30" fill="#2E8C82"/>
+    <polygon points="230,4 260,4 245,30" fill="#F2A93B"/>
+    <polygon points="300,4 330,4 315,30" fill="#E1425A"/>
+    <polygon points="370,4 400,4 385,30" fill="#2E8C82"/>
+    <polygon points="440,4 470,4 455,30" fill="#F2A93B"/>
+    <polygon points="510,4 540,4 525,30" fill="#E1425A"/>
+    <polygon points="580,4 610,4 595,30" fill="#2E8C82"/>
+    <polygon points="650,4 680,4 665,30" fill="#F2A93B"/>
+    <polygon points="720,4 750,4 735,30" fill="#E1425A"/>
+    <polygon points="790,4 820,4 805,30" fill="#2E8C82"/>
+    <polygon points="860,4 890,4 875,30" fill="#F2A93B"/>
+    <polygon points="930,4 960,4 945,30" fill="#E1425A"/>
+    <polygon points="1000,4 1030,4 1015,30" fill="#2E8C82"/>
+    <polygon points="1070,4 1100,4 1085,30" fill="#F2A93B"/>
+    <polygon points="1140,4 1170,4 1155,30" fill="#E1425A"/>
+  </g>
+</svg>
+
+<header class="hero" id="top">
+  <div class="container position-relative">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-7">
+        <div class="label-mono mb-3" style="color:var(--mango);">The Navy Yard &middot; North Charleston, SC</div>
+        <h1 class="mb-4">The Lowcountry's <span class="accent">Original</span> Food Truck Festival</h1>
+        <p class="lede mb-4">Since 2011, the Charleston Food Truck Festival has grown from five trucks on a downtown street to a two-day, 40-plus-truck takeover of The Navy Yard — with live music, carnival rides, craft beer, and a kids zone thrown in.</p>
+        <div class="d-flex flex-wrap gap-3 align-items-center">
+          <a href="#recap" class="btn btn-mango">See the Latest Festival</a>
+          <span class="status-pill"><span class="status-dot"></span>Next date not yet announced</span>
+        </div>
+      </div>
+      <div class="col-lg-5">
+        <div class="recap-card">
+          <div class="label-mono mb-3" style="color:rgba(251,246,236,0.55);">Most Recent Festival</div>
+          <div class="row g-3">
+            <div class="col-6">
+              <div class="num">12th</div>
+              <div class="cap">Annual edition</div>
+            </div>
+            <div class="col-6">
+              <div class="num">Mar 1&ndash;2</div>
+              <div class="cap">2025 dates</div>
+            </div>
+            <div class="col-6">
+              <div class="num">40+</div>
+              <div class="cap">Food trucks</div>
+            </div>
+            <div class="col-6">
+              <div class="num">Free</div>
+              <div class="cap">Admission</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="recap">
+  <div class="container">
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-6">
+        <div class="label-mono mb-2" style="color:var(--cherry);">Most Recent Event</div>
+        <h2 class="section-title mb-3">The 12th Annual Festival</h2>
+        <div class="rule mb-4"></div>
+        <p class="mb-3">The most recent Charleston Food Truck Festival ran <strong>March 1&ndash;2, 2025</strong> at The Navy Yard's Building 64, 2301 Noisette Blvd in North Charleston, from 11am to 8pm both days.</p>
+        <p class="mb-3">More than 40 food trucks lined the fairgrounds, including regional names like Dave's Smoke &amp; Tacos, Lola's Lumpia, The Pita Stroller, My Big Fat Greek Trailer, and Area 51 Foods, drawing trucks from across South Carolina and Georgia.</p>
+        <p class="mb-0">Beyond the food, the weekend featured four bar areas pouring cocktails, craft beer, and CBD and nonalcoholic drinks, plus carnival rides, live entertainment, and local artisan vendors. Bar sales that year benefited The Livity Foundation, the festival's nonprofit partner. Admission was free.</p>
+      </div>
+      <div class="col-lg-6">
+        <div class="row g-4">
+          <div class="col-6">
+            <div class="feature-card text-center">
+              <div class="icon-badge mx-auto">40+</div>
+              <div style="font-size:0.9rem; font-weight:600;">Food Trucks</div>
+            </div>
+          </div>
+          <div class="col-6">
+            <div class="feature-card text-center">
+              <div class="icon-badge mx-auto">4</div>
+              <div style="font-size:0.9rem; font-weight:600;">Bar Areas</div>
+            </div>
+          </div>
+          <div class="col-6">
+            <div class="feature-card text-center">
+              <div class="icon-badge mx-auto">2</div>
+              <div style="font-size:0.9rem; font-weight:600;">Full Days</div>
+            </div>
+          </div>
+          <div class="col-6">
+            <div class="feature-card text-center">
+              <div class="icon-badge mx-auto">$0</div>
+              <div style="font-size:0.9rem; font-weight:600;">Admission</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="whats-there" style="background:#fff; border-top:1px solid rgba(15,36,56,0.08); border-bottom:1px solid rgba(15,36,56,0.08);">
+  <div class="container">
+    <div class="text-center mx-auto mb-5" style="max-width:36rem;">
+      <div class="label-mono mb-2" style="color:var(--cherry);">On Site</div>
+      <h2 class="section-title">What a Festival Weekend Includes</h2>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="feature-card">
+          <div class="icon-badge">1</div>
+          <h3 class="h5 mb-2">40+ Food Trucks</h3>
+          <p class="mb-0" style="font-size:0.95rem;">Regional trucks covering tacos, BBQ, Filipino lumpia, Greek fare, wings, and more.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="feature-card">
+          <div class="icon-badge">2</div>
+          <h3 class="h5 mb-2">Bar Areas &amp; Drinks</h3>
+          <p class="mb-0" style="font-size:0.95rem;">Four bars pouring cocktails, local craft beer, wine, CBD beverages, and nonalcoholic options.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="feature-card">
+          <div class="icon-badge">3</div>
+          <h3 class="h5 mb-2">Rides &amp; Kids Zone</h3>
+          <p class="mb-0" style="font-size:0.95rem;">Carnival rides, a dedicated kids zone, and family-friendly activities all weekend.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="feature-card">
+          <div class="icon-badge">4</div>
+          <h3 class="h5 mb-2">Live Entertainment</h3>
+          <p class="mb-0" style="font-size:0.95rem;">Live music and performances running throughout both festival days.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="feature-card">
+          <div class="icon-badge">5</div>
+          <h3 class="h5 mb-2">Local Vendors</h3>
+          <p class="mb-0" style="font-size:0.95rem;">A retail row of local artisan and craft vendors alongside the food trucks.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="feature-card">
+          <div class="icon-badge">6</div>
+          <h3 class="h5 mb-2">Free Admission</h3>
+          <p class="mb-0" style="font-size:0.95rem;">Entry has stayed free — food and drinks are purchased truck-by-truck and bar-by-bar.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="timeline-band">
+  <div class="container">
+    <div class="text-center mx-auto mb-5" style="max-width:36rem;">
+      <div class="label-mono mb-2" style="color:var(--mango);">How It Grew</div>
+      <h2 class="section-title">From 5 Trucks to a Two-Day Takeover</h2>
+    </div>
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <div class="timeline-item">
+          <div class="yr">2011</div>
+          <h3>Five Trucks on Spring Street</h3>
+          <p>The first Charleston Food Truck Festival launched with just five food trucks on Spring Street in downtown Charleston.</p>
+        </div>
+        <div class="timeline-item">
+          <div class="yr">Since Then</div>
+          <h3>A Moving Lowcountry Tradition</h3>
+          <p>The festival has bounced between Lowcountry venues over the years, growing its truck lineup, bar program, and family activities with each edition.</p>
+        </div>
+        <div class="timeline-item">
+          <div class="yr">March 2025</div>
+          <h3>12th Annual, at The Navy Yard</h3>
+          <p>The most recent edition settled in at The Navy Yard's Building 64, drawing 40-plus trucks and thousands of visitors over two days.</p>
+        </div>
+        <div class="timeline-item" style="padding-bottom:0;">
+          <div class="yr">Next Up</div>
+          <h3>13th Annual &mdash; Date TBA</h3>
+          <p>An official date for the next Charleston Food Truck Festival hasn't been announced yet. Follow the festival's Facebook and Instagram for the first word.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="photos">
+  <div class="container">
+    <div class="text-center mx-auto mb-5" style="max-width:40rem;">
+      <div class="label-mono mb-2" style="color:var(--cherry);">See It For Yourself</div>
+      <h2 class="section-title">Photos From Past Festivals</h2>
+      <p class="mt-3" style="color:rgba(15,36,56,0.7);">Official festival photos live with the festival's own channels — here's where to find them.</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="gallery-card">
+          <div>
+            <svg class="truck-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 16V6a1 1 0 011-1h9v11M3 16h1m0 0a2 2 0 104 0m-4 0h4m9 0h1a1 1 0 001-1v-3.5a1 1 0 00-.3-.7l-2.7-2.8a1 1 0 00-.7-.3H16m0 0v7m0-7v7m4 0a2 2 0 104 0m-4 0h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <h3 class="h5 mb-2">Facebook Page</h3>
+            <p style="font-size:0.9rem; color:rgba(15,36,56,0.65);">3,200+ check-ins and event photo albums from past festivals.</p>
+            <img src="FoodTruckAerial.jpg" class="img-fluid" alt="">
+        </div>
+          <a href="https://www.facebook.com/chsfoodtruckfestival/" target="_blank" rel="noopener" class="btn btn-outline-dark btn-sm mt-3">Visit Facebook</a>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="gallery-card">
+          <div>
+            <svg class="truck-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="3" width="18" height="18" rx="4" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+            <h3 class="h5 mb-2">Instagram</h3>
+            <p style="font-size:0.9rem; color:rgba(15,36,56,0.65);">@chsfoodtruckfestival posts truck lineups and day-of festival photos.</p>
+            <img src="guru-food-truck.jpg" class="img-fluid" alt="">
+        </div>
+          <a href="https://www.instagram.com/chsfoodtruckfestival/" target="_blank" rel="noopener" class="btn btn-outline-dark btn-sm mt-3">Visit Instagram</a>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="gallery-card">
+          <div>
+            <svg class="truck-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 19h16M4 19V7a1 1 0 011-1h5l2 2h7a1 1 0 011 1v10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <h3 class="h5 mb-2">Charleston City Paper</h3>
+            <p style="font-size:0.9rem; color:rgba(15,36,56,0.65);">Local coverage and event recaps from the 12th annual festival.</p>
+            <img src="postncourier-food-truck.jpg" class="img-fluid" alt="">
+        </div>
+          <a href="https://charlestoncitypaper.com/2025/02/25/30-food-trucks-to-be-at-weekends-charleston-food-truck-festival/" target="_blank" rel="noopener" class="btn btn-outline-dark btn-sm mt-3">Read the Article</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="next" class="cta-strip">
+  <div class="container text-center">
+    <div class="label-mono mb-2" style="color:rgba(251,246,236,0.8);">What's Next</div>
+    <h2 class="section-title mb-3">The 13th Annual Festival Is Coming</h2>
+    <p class="mb-4 mx-auto" style="max-width:36rem; color:rgba(251,246,236,0.88);">No official date has been confirmed yet for the next Charleston Food Truck Festival. Past editions have landed in late winter or early spring — check the festival's social channels for the announcement.</p>
+    <div class="d-flex justify-content-center flex-wrap gap-3">
+      <a href="https://www.facebook.com/chsfoodtruckfestival/" target="_blank" rel="noopener" class="btn">Follow on Facebook</a>
+      <a href="https://www.instagram.com/chsfoodtruckfestival/" target="_blank" rel="noopener" class="btn">Follow on Instagram</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
+    <div>&copy; 2026 Charleston Food Truck Festival Guide &middot; North Charleston, SC</div>
+    <div class="d-flex gap-3">
+      <a href="#recap">Latest Festival</a>
+      <a href="#photos">Photos</a>
+      <a href="#next">Next Event</a>
+      Partner - <a href="https://sweetpalmcoffee.com">Sweet Palm</a>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
