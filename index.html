@@ -254,7 +254,7 @@
 <nav class="navbar navbar-expand-md navbar-fest py-3">
   <div class="container">
     <a class="navbar-brand" href="#top">CHS Food Truck Festival</a>
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" style="border-color:var(--line);">
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation" style="border-color:var(--line);">
       <span class="navbar-toggler-icon"></span>
     </button>
     <div class="collapse navbar-collapse justify-content-end" id="navMenu">
@@ -264,6 +264,8 @@
         <li class="nav-item"><a class="nav-link" href="#whats-there">What's There</a></li>
         <li class="nav-item"><a class="nav-link" href="#photos">Photos</a></li>
         <li class="nav-item"><a class="nav-link" href="#next">Next Event</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
       </ul>
     </div>
   </div>
@@ -474,8 +476,8 @@
             <svg class="truck-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 16V6a1 1 0 011-1h9v11M3 16h1m0 0a2 2 0 104 0m-4 0h4m9 0h1a1 1 0 001-1v-3.5a1 1 0 00-.3-.7l-2.7-2.8a1 1 0 00-.7-.3H16m0 0v7m0-7v7m4 0a2 2 0 104 0m-4 0h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
             <h3 class="h5 mb-2">Facebook Page</h3>
             <p style="font-size:0.9rem; color:rgba(15,36,56,0.65);">3,200+ check-ins and event photo albums from past festivals.</p>
-            <img src="FoodTruckAerial.jpg" class="img-fluid" alt="">
-        </div>
+            <img src="FoodTruckAerial.jpg" class="img-fluid rounded" alt="Aerial view of food trucks lined up at the Charleston Food Truck Festival" loading="lazy">
+          </div>
           <a href="https://www.facebook.com/chsfoodtruckfestival/" target="_blank" rel="noopener" class="btn btn-outline-dark btn-sm mt-3">Visit Facebook</a>
         </div>
       </div>
@@ -485,8 +487,8 @@
             <svg class="truck-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="3" width="18" height="18" rx="4" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
             <h3 class="h5 mb-2">Instagram</h3>
             <p style="font-size:0.9rem; color:rgba(15,36,56,0.65);">@chsfoodtruckfestival posts truck lineups and day-of festival photos.</p>
-            <img src="guru-food-truck.jpg" class="img-fluid" alt="">
-        </div>
+            <img src="guru-food-truck.jpg" class="img-fluid rounded" alt="Food truck serving guests at a Charleston food truck festival" loading="lazy">
+          </div>
           <a href="https://www.instagram.com/chsfoodtruckfestival/" target="_blank" rel="noopener" class="btn btn-outline-dark btn-sm mt-3">Visit Instagram</a>
         </div>
       </div>
@@ -496,8 +498,8 @@
             <svg class="truck-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 19h16M4 19V7a1 1 0 011-1h5l2 2h7a1 1 0 011 1v10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
             <h3 class="h5 mb-2">Charleston City Paper</h3>
             <p style="font-size:0.9rem; color:rgba(15,36,56,0.65);">Local coverage and event recaps from the 12th annual festival.</p>
-            <img src="postncourier-food-truck.jpg" class="img-fluid" alt="">
-        </div>
+            <img src="postncourier-food-truck.jpg" class="img-fluid rounded" alt="Festival crowd ordering from food trucks at The Navy Yard in North Charleston" loading="lazy">
+          </div>
           <a href="https://charlestoncitypaper.com/2025/02/25/30-food-trucks-to-be-at-weekends-charleston-food-truck-festival/" target="_blank" rel="noopener" class="btn btn-outline-dark btn-sm mt-3">Read the Article</a>
         </div>
       </div>
@@ -518,13 +520,22 @@
 </section>
 
 <footer>
-  <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
-    <div>&copy; 2026 Charleston Food Truck Festival Guide &middot; North Charleston, SC</div>
-    <div class="d-flex gap-3">
-      <a href="#recap">Latest Festival</a>
-      <a href="#photos">Photos</a>
-      <a href="#next">Next Event</a>
-      Partner - <a href="https://sweetpalmcoffee.com">Sweet Palm</a>
+  <div class="container">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
+      <div>&copy; 2026 Charleston Food Truck Festival Guide &middot; North Charleston, SC</div>
+      <div class="d-flex flex-wrap justify-content-center gap-3">
+        <a href="#recap">Latest Festival</a>
+        <a href="#photos">Photos</a>
+        <a href="#next">Next Event</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+    <div class="text-center text-md-start mt-3" style="font-size:0.82rem;">
+      Food partner: <a href="https://sweetpalmcafe.com">Sweet Palm Cafe</a> &mdash; all-day breakfast, breakfast burritos, and wraps on King Street in downtown Charleston, for when there's no festival on the calendar.
+    </div>
+    <div class="text-center text-md-start mt-2" style="font-size:0.78rem; opacity:0.75;">
+      An independent guide &mdash; not affiliated with the official Charleston Food Truck Festival. <a href="about.html">About this site</a>.
     </div>
   </div>
 </footer>

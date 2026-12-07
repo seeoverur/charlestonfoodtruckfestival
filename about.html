@@ -190,16 +190,18 @@
 
 <nav class="navbar navbar-expand-md navbar-fest py-3">
   <div class="container">
-    <a class="navbar-brand" href="charleston-food-truck-festival.html">CHS Food Truck Festival</a>
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" style="border-color:var(--line);">
+    <a class="navbar-brand" href="index.html">CHS Food Truck Festival</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation" style="border-color:var(--line);">
       <span class="navbar-toggler-icon"></span>
     </button>
     <div class="collapse navbar-collapse justify-content-end" id="navMenu">
       <ul class="navbar-nav align-items-md-center">
-        <li class="nav-item"><a class="nav-link" href="charleston-food-truck-festival.html#recap">Latest Festival</a></li>
-        <li class="nav-item"><a class="nav-link" href="charleston-food-truck-festival.html#photos">Photos</a></li>
-        <li class="nav-item"><a class="nav-link" href="charleston-food-truck-festival.html#next">Next Event</a></li>
-        <li class="nav-item"><a class="nav-link active" href="#top" style="opacity:1; text-decoration:underline; text-decoration-color:var(--mango);">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="index.html#recap">Latest Festival</a></li>
+        <li class="nav-item"><a class="nav-link" href="index.html#about">History</a></li>
+        <li class="nav-item"><a class="nav-link" href="index.html#photos">Photos</a></li>
+        <li class="nav-item"><a class="nav-link" href="index.html#next">Next Event</a></li>
+        <li class="nav-item"><a class="nav-link active" aria-current="page" href="#top" style="opacity:1; text-decoration:underline; text-decoration-color:var(--mango);">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
       </ul>
     </div>
   </div>
@@ -244,7 +246,7 @@
   <div class="container">
     <div class="d-flex flex-column flex-md-row align-items-md-center gap-3">
       <span class="badge-tag">Unofficial</span>
-      <p class="mb-0" style="font-size:0.98rem;">This is <strong>not</strong> the official website of the Charleston Food Truck Festival, and this site is not affiliated with, endorsed by, or operated by the festival's organizers. It's an independent fan reference — for tickets, vendor applications, or official announcements, always go straight to the festival's own channels linked below.</p>
+      <p class="mb-0" style="font-size:0.98rem;">This is <strong>not</strong> the official website of the Charleston Food Truck Festival, and this site is not affiliated with, endorsed by, or operated by the festival's organizers. It's an independent fan reference — for confirmed dates, vendor applications, or official announcements, always go straight to the festival's own channels linked below.</p>
     </div>
   </div>
 </div>
@@ -317,6 +319,10 @@
             <span class="src-desc">The festival's own public event pages and posts</span>
           </div>
           <div class="source-row">
+            <span class="src-name">CHStoday</span>
+            <span class="src-desc">Local previews of past festival venues and lineups</span>
+          </div>
+          <div class="source-row">
             <span class="src-name">Tidelines Blog &amp; Traveler of Charleston</span>
             <span class="src-desc">Local event listings for date and venue details</span>
           </div>
@@ -330,7 +336,7 @@
   <div class="container text-center">
     <div class="label-mono mb-2" style="color:rgba(251,246,236,0.8);">Go Straight To The Source</div>
     <h2 class="section-title mb-3">Find the Festival's Official Channels</h2>
-    <p class="mb-4 mx-auto" style="max-width:34rem; color:rgba(251,246,236,0.88);">For tickets, vendor info, exact dates, and anything official, follow the Charleston Food Truck Festival directly.</p>
+    <p class="mb-4 mx-auto" style="max-width:34rem; color:rgba(251,246,236,0.88);">Festival admission has been free in recent years, so there's nothing to buy here &mdash; for vendor info, exact dates, and anything official, follow the Charleston Food Truck Festival directly.</p>
     <div class="d-flex justify-content-center flex-wrap gap-3">
       <a href="https://www.facebook.com/chsfoodtruckfestival/" target="_blank" rel="noopener" class="btn">Official Facebook</a>
       <a href="https://www.instagram.com/chsfoodtruckfestival/" target="_blank" rel="noopener" class="btn">Official Instagram</a>
@@ -339,12 +345,18 @@
 </section>
 
 <footer>
-  <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
-    <div>&copy; 2026 Charleston Food Truck Festival Guide &middot; An independent, unofficial fan resource</div>
-    <div class="d-flex gap-3">
-      <a href="charleston-food-truck-festival.html">Home</a>
-      <a href="charleston-food-truck-festival.html#photos">Photos</a>
-      <a href="#top">About</a>
+  <div class="container">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
+      <div>&copy; 2026 Charleston Food Truck Festival Guide &middot; An independent, unofficial fan resource</div>
+      <div class="d-flex flex-wrap justify-content-center gap-3">
+        <a href="index.html">Home</a>
+        <a href="index.html#photos">Photos</a>
+        <a href="#top">About</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+    <div class="text-center text-md-start mt-3" style="font-size:0.82rem;">
+      Food partner: <a href="https://sweetpalmcafe.com">Sweet Palm Cafe</a> &mdash; all-day breakfast, breakfast burritos, and wraps on King Street in downtown Charleston, for when there's no festival on the calendar.
     </div>
   </div>
 </footer>
